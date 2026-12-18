@@ -103,3 +103,44 @@ class League:
     def rank_teams(self):
         """Return the teams sorted by total credits, lowest first."""
         return sorted(self.teams.values(), key=lambda team: team.total_credits())
+from dugout.errors import InvalidTeamError, PlayerNotFoundError
+
+
+def find_player(players, player_id):
+    """Return the Player with this id, or raise PlayerNotFoundError."""
+
+    if player_id not in players:
+        raise PlayerNotFoundError(player_id)
+
+    return players[player_id]
+from dugout.loader import load_players
+from dugout.models import find_player
+ 
+players = load_players("data/players.csv")
+ 
+print(find_player(players, "P089"))
+print(find_player(players, "P999"))
+
+def validate(self):
+        """Raise InvalidTeamError if the
+        team breaks any rule."""
+ 
+        problems = self.check_rules()
+ 
+        if problems:
+            raise InvalidTeamError(
+                self.team_name, problems)
+        from dugout.errors import InvalidTeamError
+from dugout.loader import load_players, load_teams
+ 
+players = load_players("data/players.csv")
+ 
+for team in load_teams("data/sample_teams.csv",
+                       players):
+    try:
+        team.validate()
+        print(f"{team.team_name}: LEGAL")
+    except InvalidTeamError as error:
+        print(f"{team.team_name}: {error}")
+        
+        

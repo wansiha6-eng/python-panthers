@@ -1,33 +1,16 @@
-from pathlib import Path
+import json
 
-from loader import load_player, load_team
-from rules import MAX_FROM_ONE_FRANCHISE
+team = {
+    "name": "Lahore Lions",
+    "owner": "Wanisha",
+    "player_ids": [101, 102, 103]
+}
 
+text = json.dumps(team, indent=2)
+print(text)
 
-def main():
-    data_dir = Path(__file__).resolve().parent / "data"
-    players = load_player(data_dir / "players.csv")
-    team = load_team(data_dir / "my_team.csv", players)
-    if team is None:
-        print("No team found in my_team.csv.")
-        return 1
-
-    print(team)
-    errors = team.check_rules()
-    if errors:
-        for error in errors:
-            print(error)
-        return 1
-
-    franchise_counts = team.count_by_franchise()
-    franchise = max(franchise_counts, key=franchise_counts.get)
-    print(
-        f"Largest franchise group: {franchise} - {franchise_counts[franchise]} "
-        f"players (limit: {MAX_FROM_ONE_FRANCHISE})."
-    )
-    print("All team selection rules met.")
-    return 0
+team_back = json.loads(text)
+print(len(team_back["player_ids"]))
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+
